@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource/dm-sans/400.css'
 import '@fontsource/dm-sans/500.css'
@@ -14,6 +14,44 @@ const waLink = `https://wa.me/${data.phoneDigits}?text=${encodeURIComponent(data
 
 function Arrow({ diagonal = false }) {
   return <span aria-hidden="true" className="arrow">{diagonal ? '↗' : '→'}</span>
+}
+
+function CountUp({ target, suffix, label }) {
+  const [count, setCount] = useState(0)
+  const numberRef = useRef(null)
+
+  useEffect(() => {
+    const node = numberRef.current
+    if (!node) return
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setCount(target)
+      return
+    }
+
+    let frame = 0
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      const start = performance.now()
+      const duration = 1800
+      const animate = (now) => {
+        const progress = Math.min((now - start) / duration, 1)
+        const eased = 1 - Math.pow(1 - progress, 4)
+        setCount(Math.round(target * eased))
+        if (progress < 1) frame = requestAnimationFrame(animate)
+      }
+      frame = requestAnimationFrame(animate)
+    }, { threshold: 0.55 })
+
+    observer.observe(node)
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [target])
+
+  return <strong className="stat-value" ref={numberRef} aria-label={`${target}${suffix} ${label}`}>{count}{suffix}</strong>
 }
 
 function App() {
@@ -77,16 +115,25 @@ function App() {
         <div className="hero-caption">UMA HISTÓRIA, UM JEITO DE AMAR</div>
       </section>
 
-      <section className="intro section-pad" id="historia">
-        <div className="intro-label reveal"><span className="eyebrow">UM OLHAR PRESENTE</span><span className="small-line"/></div>
-        <div className="intro-copy reveal">
-          <h2>O dia passa.<br/><em>O que vocês sentem, fica.</em></h2>
-          <p>Um abraço apertado, o olhar antes da cerimônia, a alegria que toma conta da pista. A LCVAL acompanha cada história com cuidado para que vocês possam viver o dia — e revivê-lo depois, em cada imagem.</p>
-          <a href={waLink} className="text-link" target="_blank" rel="noreferrer">Conte pra gente como vocês imaginam esse dia <Arrow diagonal /></a>
+      <section className="intro" id="historia">
+        <div className="intro-layout">
+          <div className="intro-visual reveal">
+            <img src="/img/memorias.jpg" alt="Registro de casamento feito pela equipe LCVAL" loading="lazy" />
+            <div className="intro-visual-shade" />
+            <span className="intro-photo-index">LCVAL <i/> CASAMENTOS REAIS</span>
+            <div className="intro-photo-note"><span>O DIA PASSA</span><b>O sentimento<br/>fica.</b></div>
+            <span className="intro-photo-seal" aria-hidden="true"><i>VIVER</i><b>✳</b><i>GUARDAR</i></span>
+          </div>
+          <div className="intro-copy">
+            <div className="intro-label reveal"><span className="eyebrow">UM OLHAR PRESENTE</span><span className="small-line"/></div>
+            <h2 className="reveal">O dia passa.<br/><em>O que vocês<br/>sentem, fica.</em></h2>
+            <p className="reveal">Um abraço apertado, o olhar antes da cerimônia, a alegria que toma conta da pista. A LCVAL acompanha cada história com cuidado para que vocês possam viver o dia — e revivê-lo depois, em cada imagem.</p>
+            <a href={waLink} className="text-link reveal" target="_blank" rel="noreferrer">Conte pra gente como vocês imaginam esse dia <Arrow diagonal /></a>
+          </div>
         </div>
-        <div className="intro-stats reveal">
-          {data.stats.map(item => <div className="stat" key={item.label}><strong>{item.value}</strong><span>{item.label}</span></div>)}
-          <div className="stat-note">Cada celebração tem seu próprio ritmo.<br/>Nosso trabalho é estar atentos a ele.</div>
+        <div className="intro-stats">
+          {data.stats.map((item, index) => <div className="stat reveal" key={item.label} style={{'--stat-order': index}}><span className="stat-index">0{index + 1} / LCVAL</span><CountUp target={item.target} suffix={item.suffix} label={item.label}/><span className="stat-label">{item.label}</span><span className="stat-progress"><i/></span></div>)}
+          <div className="stat-note reveal"><span>O QUE NOS MOVE</span><p>Cada celebração tem seu próprio ritmo.<br/>Nosso trabalho é estar atentos a ele.</p><i aria-hidden="true">✳</i></div>
         </div>
       </section>
 

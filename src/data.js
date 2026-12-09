@@ -7,8 +7,8 @@ export const siteData = {
   instagramUrl: 'https://www.instagram.com/lcvalprod/',
   facebookUrl: 'https://www.facebook.com/share/17j2dB4QUW/?mibextid=wwXIfr',
   stats: [
-    { value: '500+', label: 'casamentos registrados' },
-    { value: '10+', label: 'anos de experiência' },
+    { target: 500, suffix: '+', label: 'casamentos registrados' },
+    { target: 10, suffix: '+', label: 'anos de experiência' },
   ],
   services: [
     { number: '01', title: 'Fotografia', description: 'O dia inteiro contado com presença, sensibilidade e atenção aos detalhes que passam rápido demais.', image: '/img/fotografia.webp', alt: 'Fotografia de casamento da LCVAL' },
