@@ -636,3 +636,26 @@ ul.stagger>li,dl.stagger>div{opacity:0;transform:translateY(16px);transition:opa
 .collage-card-2{right:0;top:12%;width:62%}
 .collage-card-3{right:7%;bottom:0;width:50%}
 .collage-ring{left:24%;top:2%;width:72%}
+
+/* Header: current-page marker for the portfolio link */
+.site-header nav>a.is-current{opacity:1;position:relative}
+.site-header nav>a.is-current:after{content:'';position:absolute;left:0;right:0;bottom:-8px;height:2px;border-radius:2px;background:linear-gradient(90deg,#1b6698,#56acde)}
+@media(max-width:760px){.site-header nav>a.is-current:after{display:none}.site-header nav>a.is-current{color:#56acde}}
+
+/* Portfolio closing block: centered */
+.portfolio-cta{position:relative;overflow:hidden}
+.portfolio-cta:before{content:'';position:absolute;left:50%;top:0;width:min(900px,90vw);height:420px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(27,102,152,.28),transparent);pointer-events:none}
+.portfolio-cta-inner{position:relative;align-items:center;text-align:center;gap:28px}
+.portfolio-cta h2{max-width:900px}
+.portfolio-cta .package-cta{width:min(100%,380px);text-align:left}
+
+/* Intro photo: keep the groom's head in frame */
+.intro-visual>img{object-position:center 6%}
+
+/* Custom scrollbar (brand blue on near-black) */
+html{scrollbar-width:thin;scrollbar-color:#1b6698 #0a0a0a}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:#0a0a0a}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#1b6698,#0b3e60);border-radius:99px;border:3px solid #0a0a0a}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#56acde,#1b6698)}
+::-webkit-scrollbar-corner{background:#0a0a0a}

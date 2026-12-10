@@ -272,6 +272,7 @@ function App() {
         <a href="#historias" onClick={(event) => navigateToSection(event, 'historias')}>Histórias</a>
         <a href="#servicos" onClick={(event) => navigateToSection(event, 'servicos')}>Experiência</a>
         <a href="#pacote" onClick={(event) => navigateToSection(event, 'pacote')}>Pacote</a>
+        <a href={PORTFOLIO_PATH} className={page === 'portfolio' ? 'is-current' : ''} aria-current={page === 'portfolio' ? 'page' : undefined} onClick={(event) => goTo(event, PORTFOLIO_PATH)}>Portfólio</a>
         <a className="nav-cta" href={waLink} target="_blank" rel="noreferrer">Vamos conversar <Arrow diagonal /></a>
       </nav>
     </header>
