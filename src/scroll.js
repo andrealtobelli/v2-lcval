@@ -1,11 +1,9 @@
 import Lenis from 'lenis'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import 'lenis/dist/lenis.css'
 
-gsap.registerPlugin(ScrollTrigger)
-
 let activeLenis = null
+
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export function scrollToSection(target) {
   const element = typeof target === 'string'
@@ -20,23 +18,20 @@ export function scrollToSection(target) {
   }
 
   const top = element.getBoundingClientRect().top + window.scrollY + offset
-  window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  window.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
 }
 
 export function startSmoothScroll() {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (reduceMotion) return () => {}
+  if (prefersReducedMotion()) return () => {}
   const lenis = new Lenis({ lerp: 0.075, smoothWheel: true, wheelMultiplier: 0.9, touchMultiplier: 1.25 })
   activeLenis = lenis
-  lenis.on('scroll', ScrollTrigger.update)
-  const tick = (time) => lenis.raf(time * 1000)
-  gsap.ticker.add(tick)
-  gsap.ticker.lagSmoothing(0)
+  let frame = requestAnimationFrame(function raf(time) {
+    lenis.raf(time)
+    frame = requestAnimationFrame(raf)
+  })
   return () => {
-    gsap.ticker.remove(tick)
+    cancelAnimationFrame(frame)
     lenis.destroy()
     if (activeLenis === lenis) activeLenis = null
   }
 }
-
-export { gsap, ScrollTrigger }

@@ -118,7 +118,7 @@ function App() {
       <section className="intro" id="historia">
         <div className="intro-layout">
           <div className="intro-visual reveal">
-            <img src="/img/memorias.jpg" alt="Registro de casamento feito pela equipe LCVAL" loading="lazy" />
+            <img src="/img/memorias.webp" alt="Registro de casamento feito pela equipe LCVAL" loading="lazy" />
             <div className="intro-visual-shade" />
             <span className="intro-photo-index">LCVAL <i/> CASAMENTOS REAIS</span>
             <div className="intro-photo-note"><span>O DIA PASSA</span><b>O sentimento<br/>fica.</b></div>
@@ -175,7 +175,7 @@ function App() {
       <section className="closing" id="contato">
         <div className="closing-card">
           <div className="closing-visual">
-            <img className="closing-photo" src="/img/milena-enzo.jpg" alt="Milena e Enzo em um momento do casamento registrado pela LCVAL" loading="lazy" />
+            <img className="closing-photo" src="/img/milena-enzo.webp" alt="Milena e Enzo em um momento do casamento registrado pela LCVAL" loading="lazy" />
             <div className="closing-photo-shade" />
             <span className="closing-photo-caption">LCVAL <i/> HISTÓRIAS REAIS</span>
             <div className="closing-photo-stamp" aria-hidden="true"><span>UM DIA</span><b>∞</b><span>PARA SEMPRE</span></div>

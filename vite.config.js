@@ -14,6 +14,6 @@ function seoFiles(site) {
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  const site = (process.env.VITE_SITE_URL || env.VITE_SITE_URL || '').replace(/\/$/, '')
+  const site = (process.env.VITE_SITE_URL || env.VITE_SITE_URL || 'https://lcval.com.br').replace(/\/$/, '')
   return { plugins: [react(), seoFiles(site)] }
 })
