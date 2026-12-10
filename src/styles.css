@@ -681,3 +681,6 @@ html{scrollbar-width:thin;scrollbar-color:#1b6698 #0a0a0a}
   .hero-cta{right:22px;bottom:max(34px,calc(22px + env(safe-area-inset-bottom)))}
   .hero-caption{left:24px;bottom:max(46px,calc(34px + env(safe-area-inset-bottom)))}
 }
+
+/* "O que nos move" ornament: vector asterisk, not a text glyph */
+.stat-note>i{width:1em;height:1em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9'/%3E%3C/svg%3E") center/contain no-repeat}

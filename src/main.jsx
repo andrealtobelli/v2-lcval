@@ -315,7 +315,7 @@ function App() {
         </div>
         <div className="intro-stats">
           {data.stats.map((item, index) => <div className="stat reveal" key={item.label} style={{'--stat-order': index}}><span className="stat-index">0{index + 1} / LCVAL</span><CountUp target={item.target} suffix={item.suffix} label={item.label}/><span className="stat-label">{item.label}</span><span className="stat-progress"><i/></span></div>)}
-          <div className="stat-note reveal"><span>O QUE NOS MOVE</span><p>Cada celebração tem seu próprio ritmo.<br/>Nosso trabalho é estar atentos a ele.</p><i aria-hidden="true">✳</i></div>
+          <div className="stat-note reveal"><span>O QUE NOS MOVE</span><p>Cada celebração tem seu próprio ritmo.<br/>Nosso trabalho é estar atentos a ele.</p><i aria-hidden="true"/></div>
         </div>
       </section>
 
