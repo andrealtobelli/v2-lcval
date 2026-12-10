@@ -157,7 +157,7 @@ function App() {
   return <>
     <div className="scroll-progress" ref={progressRef} aria-hidden="true" />
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''} ${hidden && !menuOpen ? 'is-hidden' : ''}`}>
-      <a className="wordmark" href="#inicio" onClick={(event) => navigateToSection(event, 'inicio')} aria-label="LCVAL Produções, início">LCVAL<span>Produções</span></a>
+      <a className="wordmark logo-link" href="#inicio" onClick={(event) => navigateToSection(event, 'inicio')}><img className="logo" src="/img/logo-lcval.webp" alt="LCVAL Produções, início" width="827" height="605" /></a>
       <button className={`menu-toggle ${menuOpen ? 'active' : ''}`} onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen}><i/><i/></button>
       <nav className={menuOpen ? 'nav-open' : ''} aria-label="Navegação principal">
         <a href="#historia" onClick={(event) => navigateToSection(event, 'historia')}>Nossa essência</a>
@@ -291,7 +291,7 @@ function App() {
     </main>
 
     <footer className="footer">
-      <div className="footer-top"><a className="wordmark footer-logo" href="#inicio">LCVAL<span>Produções</span></a><p>Fotografia & filmes<br/>de casamento · São Paulo</p><div className="footer-contact"><span>FALE COM A GENTE</span><a href={waLink} target="_blank" rel="noreferrer">{data.phoneDisplay} <Arrow diagonal /></a><a className="footer-instagram" href={data.instagramUrl} target="_blank" rel="noreferrer">Instagram @lcvalprod <Arrow diagonal /></a><a className="footer-instagram" href={data.facebookUrl} target="_blank" rel="noreferrer">Facebook LCVAL <Arrow diagonal /></a></div></div>
+      <div className="footer-top"><a className="wordmark footer-logo logo-link" href="#inicio"><img className="logo" src="/img/logo-lcval.webp" alt="LCVAL Produções" width="827" height="605" loading="lazy" /></a><p>Fotografia & filmes<br/>de casamento · São Paulo</p><div className="footer-contact"><span>FALE COM A GENTE</span><a href={waLink} target="_blank" rel="noreferrer">{data.phoneDisplay} <Arrow diagonal /></a><a className="footer-instagram" href={data.instagramUrl} target="_blank" rel="noreferrer">Instagram @lcvalprod <Arrow diagonal /></a><a className="footer-instagram" href={data.facebookUrl} target="_blank" rel="noreferrer">Facebook LCVAL <Arrow diagonal /></a></div></div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} LCVAL Produções</span><a href="https://bitsbyte.com.br" target="_blank" rel="noreferrer">Desenvolvido por <b>BitsByte</b></a><a href="#inicio">Voltar ao início ↑</a></div>
     </footer>
     {lightbox !== null && <Lightbox items={data.stories} index={lightbox} onClose={closeLightbox} onChange={setLightbox} />}
