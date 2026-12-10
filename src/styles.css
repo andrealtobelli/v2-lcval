@@ -659,3 +659,25 @@ html{scrollbar-width:thin;scrollbar-color:#1b6698 #0a0a0a}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#1b6698,#0b3e60);border-radius:99px;border:3px solid #0a0a0a}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#56acde,#1b6698)}
 ::-webkit-scrollbar-corner{background:#0a0a0a}
+
+/* Marquee separators and check marks: vector shapes instead of text glyphs, so
+   phones never swap them for colour emoji */
+.services-ribbon-track i,.closing-marquee-track i{display:inline-block;width:1em;height:1em;font-size:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9'/%3E%3C/svg%3E") center/contain no-repeat;color:#1b6698}
+.package-card li:before{content:'\2713\FE0E'}
+.arrow svg,.intro-photo-seal b svg{display:block}
+.arrow{display:inline-flex;align-items:center;line-height:0}
+.intro-photo-seal b{display:grid;place-items:center}
+
+/* Mobile hero: full-height, couple framed in the upper half, copy anchored low */
+@media(max-width:760px){
+  .hero{height:100svh;height:100dvh;min-height:620px;max-height:none}
+  .hero-photo{background-position:29% center}
+  .hero-photo[data-parallax]{top:0;translate:none}
+  .hero-wash{background:linear-gradient(0deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.72) 34%,rgba(10,10,10,.12) 62%,rgba(10,10,10,.35) 100%)}
+  .hero-content{top:auto;bottom:max(108px,calc(86px + env(safe-area-inset-bottom)));transform:none;left:24px;right:24px}
+  .hero-content .eyebrow{font-size:8px;letter-spacing:.12em}
+  .hero h1{font-size:clamp(46px,12.6vw,64px);margin:18px 0 20px}
+  .hero-bottom p{font-size:13px;max-width:240px}
+  .hero-cta{right:22px;bottom:max(34px,calc(22px + env(safe-area-inset-bottom)))}
+  .hero-caption{left:24px;bottom:max(46px,calc(34px + env(safe-area-inset-bottom)))}
+}

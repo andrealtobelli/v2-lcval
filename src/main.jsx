@@ -17,8 +17,12 @@ const HOME_TITLE = document.title
 const getPage = () => (window.location.pathname.replace(/\/+$/, '') === PORTFOLIO_PATH ? 'portfolio' : 'home')
 const packageLink = `https://wa.me/${data.phoneDigits}?text=${encodeURIComponent(data.whatsappPackageMessage)}`
 
-function Arrow({ diagonal = false }) {
-  return <span aria-hidden="true" className="arrow">{diagonal ? '↗' : '→'}</span>
+function Arrow({ diagonal = false, flip = false }) {
+  return <span aria-hidden="true" className="arrow" style={flip ? { transform: 'scaleX(-1)' } : undefined}>
+    <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+      {diagonal ? <path d="M6 18L18 6M8.5 6H18v9.5" /> : <path d="M4 12h16M14 6l6 6-6 6" />}
+    </svg>
+  </span>
 }
 
 function CountUp({ target, suffix, label }) {
@@ -85,13 +89,13 @@ function Lightbox({ items, index, onClose, onChange }) {
   }, [index, count, onClose, onChange])
 
   return <div className="lightbox" role="dialog" aria-modal="true" aria-label={item.title} data-lenis-prevent onClick={onClose}>
-    <button ref={closeRef} className="lightbox-close" type="button" onClick={onClose} aria-label="Fechar">✕</button>
-    <button className="lightbox-nav lightbox-prev" type="button" onClick={(e) => { e.stopPropagation(); onChange((index - 1 + count) % count) }} aria-label="Foto anterior">←</button>
+    <button ref={closeRef} className="lightbox-close" type="button" onClick={onClose} aria-label="Fechar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+    <button className="lightbox-nav lightbox-prev" type="button" onClick={(e) => { e.stopPropagation(); onChange((index - 1 + count) % count) }} aria-label="Foto anterior"><Arrow flip /></button>
     <figure onClick={(e) => e.stopPropagation()}>
       <img key={item.image} src={item.image} alt={item.alt} />
       <figcaption><span>{item.category}</span><b>{item.title}</b><i>{String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}</i></figcaption>
     </figure>
-    <button className="lightbox-nav lightbox-next" type="button" onClick={(e) => { e.stopPropagation(); onChange((index + 1) % count) }} aria-label="Próxima foto">→</button>
+    <button className="lightbox-nav lightbox-next" type="button" onClick={(e) => { e.stopPropagation(); onChange((index + 1) % count) }} aria-label="Próxima foto"><Arrow /></button>
   </div>
 }
 
@@ -150,7 +154,7 @@ function PortfolioPage() {
         {items.map((item, i) => <button type="button" className="portfolio-tile" key={item.id} style={{ '--i': i % 12, aspectRatio: `${item.w} / ${item.h}` }} onClick={() => setOpen(i)} aria-label={`Ampliar foto ${i + 1} de ${items.length}`}>
           <GalleryImage src={`/portfolio/${item.id}-t.webp`} width={item.w} height={item.h} alt={`Foto de ${categoryLabel(item.cat)} — LCVAL Produções`} />
           <span className="portfolio-tile-cat">{categoryLabel(item.cat)}</span>
-          <span className="portfolio-tile-zoom" aria-hidden="true">⤢</span>
+          <span className="portfolio-tile-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" /></svg></span>
         </button>)}
       </div>
     </section>
@@ -300,7 +304,7 @@ function App() {
             <div className="intro-visual-shade" />
             <span className="intro-photo-index">LCVAL <i/> CASAMENTOS REAIS</span>
             <div className="intro-photo-note"><span>O DIA PASSA</span><b>O sentimento<br/>fica.</b></div>
-            <span className="intro-photo-seal" aria-hidden="true"><i>VIVER</i><b>✳</b><i>GUARDAR</i></span>
+            <span className="intro-photo-seal" aria-hidden="true"><i>VIVER</i><b><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" focusable="false"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9" /></svg></b><i>GUARDAR</i></span>
           </div>
           <div className="intro-copy">
             <div className="intro-label reveal"><span className="eyebrow">UM OLHAR PRESENTE</span><span className="small-line"/></div>
@@ -322,7 +326,7 @@ function App() {
         </div>
         <div className="story-grid">
           {data.stories.map((story, i) => <article className={`story-card story-${i + 1} reveal`} key={story.title}>
-            <button type="button" className="story-image" onClick={() => setLightbox(i)} aria-label={`Ampliar foto: ${story.title}`}><img src={story.image} alt={story.alt} loading="lazy" data-parallax /><span className="story-number">0{i + 1}</span><span className="story-open" aria-hidden="true">⤢</span></button>
+            <button type="button" className="story-image" onClick={() => setLightbox(i)} aria-label={`Ampliar foto: ${story.title}`}><img src={story.image} alt={story.alt} loading="lazy" data-parallax /><span className="story-number">0{i + 1}</span><span className="story-open" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" /></svg></span></button>
             <div className="story-meta"><span>{story.category}</span><h3>{story.title}</h3></div>
           </article>)}
         </div>
@@ -344,7 +348,7 @@ function App() {
             <div className="services-heading reveal"><span className="eyebrow">UMA EXPERIÊNCIA COMPLETA</span><h2>Do primeiro encontro<br/><em>ao último abraço.</em></h2></div>
             <div className="services-intro-side reveal"><p>Um cuidado atento em cada capítulo — para vocês viverem o dia por inteiro.</p><a href={waLink} target="_blank" rel="noreferrer">CONTE SOBRE O SEU DIA <Arrow diagonal /></a><span className="services-scroll-cue"><i/> EXPLORE OS SERVIÇOS</span></div>
           </div>
-          <div className="services-ribbon" aria-hidden="true"><div className="services-ribbon-track"><div className="services-ribbon-group"><span>FOTOGRAFIA</span><i>✳</i><span>FILME</span><i>✳</i><span>PRÉ-WEDDING</span><i>✳</i><span>ÁLBUNS</span><i>✳</i></div><div className="services-ribbon-group"><span>FOTOGRAFIA</span><i>✳</i><span>FILME</span><i>✳</i><span>PRÉ-WEDDING</span><i>✳</i><span>ÁLBUNS</span><i>✳</i></div></div></div>
+          <div className="services-ribbon" aria-hidden="true"><div className="services-ribbon-track"><div className="services-ribbon-group"><span>FOTOGRAFIA</span><i/><span>FILME</span><i/><span>PRÉ-WEDDING</span><i/><span>ÁLBUNS</span><i/></div><div className="services-ribbon-group"><span>FOTOGRAFIA</span><i/><span>FILME</span><i/><span>PRÉ-WEDDING</span><i/><span>ÁLBUNS</span><i/></div></div></div>
           <div className="service-grid">
             {data.services.map((service, index) => <a className={`service-card service-card-${index + 1} reveal`} href={waLink} target="_blank" rel="noreferrer" aria-label={`Conversar sobre ${service.title}`} key={service.number} style={{'--card-order': index}}>
               <div className="service-card-photo"><img src={service.image} alt={service.alt} loading="lazy" data-parallax /><span className="service-card-index">{service.number} <i/> 04</span><span className="service-card-arrow"><Arrow diagonal /></span><div className="service-card-shade"/><div className="service-card-copy"><span>LCVAL PRODUÇÕES <i/> CASAMENTOS</span><h3>{service.title}</h3><p>{service.description}</p><ul className="service-tags">{service.features.map((feature) => <li key={feature}>{feature}</li>)}</ul></div></div>
@@ -399,7 +403,7 @@ function App() {
             <div className="closing-orbit" aria-hidden="true"><i/><i/><i/></div>
           </div>
         </div>
-        <div className="closing-marquee" aria-hidden="true"><div className="closing-marquee-track"><div className="closing-marquee-group"><span>VOCÊS VIVEM</span><i>✳</i><span>A GENTE GUARDA</span><i>✳</i><span>CADA DETALHE IMPORTA</span><i>✳</i><span>EMOÇÕES DE VERDADE</span><i>✳</i><span>HISTÓRIAS PARA REVIVER</span><i>✳</i><span>O DIA DE VOCÊS</span></div><div className="closing-marquee-group"><span>VOCÊS VIVEM</span><i>✳</i><span>A GENTE GUARDA</span><i>✳</i><span>CADA DETALHE IMPORTA</span><i>✳</i><span>EMOÇÕES DE VERDADE</span><i>✳</i><span>HISTÓRIAS PARA REVIVER</span><i>✳</i><span>O DIA DE VOCÊS</span></div></div></div>
+        <div className="closing-marquee" aria-hidden="true"><div className="closing-marquee-track"><div className="closing-marquee-group"><span>VOCÊS VIVEM</span><i/><span>A GENTE GUARDA</span><i/><span>CADA DETALHE IMPORTA</span><i/><span>EMOÇÕES DE VERDADE</span><i/><span>HISTÓRIAS PARA REVIVER</span><i/><span>O DIA DE VOCÊS</span></div><div className="closing-marquee-group"><span>VOCÊS VIVEM</span><i/><span>A GENTE GUARDA</span><i/><span>CADA DETALHE IMPORTA</span><i/><span>EMOÇÕES DE VERDADE</span><i/><span>HISTÓRIAS PARA REVIVER</span><i/><span>O DIA DE VOCÊS</span></div></div></div>
       </section>
     </main>}
 
