@@ -11,7 +11,8 @@ export function scrollToSection(target) {
     : target
   if (!element) return
 
-  const offset = window.matchMedia('(max-width: 760px)').matches ? -62 : -72
+  // The header hides while scrolling down, so sections land flush with the top of the viewport.
+  const offset = 0
   if (activeLenis) {
     activeLenis.scrollTo(element, { duration: 1.5, offset })
     return

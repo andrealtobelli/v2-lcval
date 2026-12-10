@@ -177,7 +177,7 @@ function App() {
           <h1><span className="line"><span>O amor acontece.</span></span><span className="line" style={{'--l': 1}}><span><em>A gente guarda.</em></span></span></h1>
           <div className="hero-bottom">
             <p>Imagens para sentir de novo.<br/>Memórias para levar a vida toda.</p>
-            <a className="circle-link" href="#historias" aria-label="Conheça as histórias"><span>Conheça<br/>as histórias</span><Arrow /></a>
+            <a className="circle-link" href="#historias" onClick={(event) => navigateToSection(event, 'historias')} aria-label="Conheça as histórias"><span>Conheça<br/>as histórias</span><Arrow /></a>
           </div>
         </div>
         <div className="hero-index"><span>01</span><i/>04</div>
@@ -291,8 +291,8 @@ function App() {
     </main>
 
     <footer className="footer">
-      <div className="footer-top"><a className="wordmark footer-logo logo-link" href="#inicio"><img className="logo" src="/img/logo-lcval.webp" alt="LCVAL Produções" width="827" height="605" loading="lazy" /></a><p>Fotografia & filmes<br/>de casamento · São Paulo</p><div className="footer-contact"><span>FALE COM A GENTE</span><a href={waLink} target="_blank" rel="noreferrer">{data.phoneDisplay} <Arrow diagonal /></a><a className="footer-instagram" href={data.instagramUrl} target="_blank" rel="noreferrer">Instagram @lcvalprod <Arrow diagonal /></a><a className="footer-instagram" href={data.facebookUrl} target="_blank" rel="noreferrer">Facebook LCVAL <Arrow diagonal /></a></div></div>
-      <div className="footer-bottom"><span>© {new Date().getFullYear()} LCVAL Produções</span><a href="https://bitsbyte.com.br" target="_blank" rel="noreferrer">Desenvolvido por <b>BitsByte</b></a><a href="#inicio">Voltar ao início ↑</a></div>
+      <div className="footer-top"><a className="wordmark footer-logo logo-link" href="#inicio" onClick={(event) => navigateToSection(event, 'inicio')}><img className="logo" src="/img/logo-lcval.webp" alt="LCVAL Produções" width="827" height="605" loading="lazy" /></a><p>Fotografia & filmes<br/>de casamento · São Paulo</p><div className="footer-contact"><span>FALE COM A GENTE</span><a href={waLink} target="_blank" rel="noreferrer">{data.phoneDisplay} <Arrow diagonal /></a><a className="footer-instagram" href={data.instagramUrl} target="_blank" rel="noreferrer">Instagram @lcvalprod <Arrow diagonal /></a><a className="footer-instagram" href={data.facebookUrl} target="_blank" rel="noreferrer">Facebook LCVAL <Arrow diagonal /></a></div></div>
+      <div className="footer-bottom"><span>© {new Date().getFullYear()} LCVAL Produções</span><a href="https://bitsbyte.com.br" target="_blank" rel="noreferrer">Desenvolvido por <b>BitsByte</b></a><a href="#inicio" onClick={(event) => navigateToSection(event, 'inicio')}>Voltar ao início ↑</a></div>
     </footer>
     {lightbox !== null && <Lightbox items={data.stories} index={lightbox} onClose={closeLightbox} onChange={setLightbox} />}
     <a className={`mobile-cta ${scrolled ? 'show' : ''}`} href={waLink} target="_blank" rel="noreferrer">Falar sobre meu casamento <Arrow diagonal /></a>
