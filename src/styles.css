@@ -541,3 +541,98 @@ ul.stagger>li,dl.stagger>div{opacity:0;transform:translateY(16px);transition:opa
   .site-header nav>a:not(.nav-cta){border-bottom:1px solid rgba(255,255,255,.12)}
 }
 @media(max-width:760px){.site-header .logo-link{position:relative;z-index:22}}
+
+/* Hero: "Conheça as histórias" sits in the bottom-right corner; caption aligns with the hero text */
+.hero-cta{position:absolute;z-index:2;right:5.7vw;bottom:clamp(62px,6vh,90px);animation:fade-up 1s cubic-bezier(.2,.7,.2,1) 1.3s both}
+.hero-caption{left:11.5vw}
+.hero-bottom{max-width:none}
+@media(max-width:760px){
+  .hero-cta{right:25px;bottom:28px}
+  .hero-caption{left:25px}
+}
+@media(prefers-reduced-motion:reduce){.hero-cta{animation:none}}
+
+/* ===== Portfolio page (/mais-trabalhos) ===== */
+.stories-more{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:70px;padding-top:28px;border-top:1px solid #d4d4d4}
+.stories-more p{margin:0;font-size:14px;color:#6b6b6b}
+.more-link{display:inline-flex;align-items:center;gap:22px;min-height:56px;padding:7px 8px 7px 24px;border:1px solid #0a0a0a;color:#0a0a0a;font-size:13px;letter-spacing:.03em;transition:background .25s,color .25s}
+.more-link-arrow{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--grad-primary);color:#fff;transition:transform .3s}
+.more-link:hover{background:#0a0a0a;color:#fff}
+.more-link:hover .more-link-arrow{transform:translateX(4px)}
+
+.portfolio-page{background:#0a0a0a;color:#fff;min-height:100svh}
+.portfolio-hero{padding:clamp(140px,16vw,210px) 5.7vw clamp(36px,4vw,56px);width:min(100%,1560px);margin:0 auto;position:relative}
+.portfolio-hero:before{content:'';position:absolute;left:5.7vw;top:90px;width:min(520px,60vw);height:360px;background:radial-gradient(closest-side,rgba(27,102,152,.28),transparent);filter:blur(20px);pointer-events:none}
+.portfolio-hero .eyebrow{position:relative}
+.portfolio-hero h1{position:relative;font:400 clamp(52px,7.4vw,112px)/1 var(--serif);letter-spacing:-.055em;margin:26px 0 24px;animation:fade-up 1s cubic-bezier(.2,.7,.2,1) both}
+.portfolio-hero h1 em{font-weight:400;color:#8cc7ec}
+.portfolio-hero>p{position:relative;font-size:clamp(15px,1.3vw,19px);line-height:1.7;color:#bdbdbd;max-width:520px;margin:0 0 38px;animation:fade-up 1s cubic-bezier(.2,.7,.2,1) .15s both}
+.portfolio-filters{position:relative;display:flex;flex-wrap:wrap;gap:10px;animation:fade-up 1s cubic-bezier(.2,.7,.2,1) .3s both}
+.portfolio-filters button{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border:1px solid rgba(255,255,255,.2);border-radius:99px;background:transparent;color:#e5e5e5;font:500 13px 'DM Sans',sans-serif;letter-spacing:.02em;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.portfolio-filters button span{font-size:11px;color:#8a8a8a;transition:color .25s}
+.portfolio-filters button:hover{border-color:rgba(255,255,255,.55)}
+.portfolio-filters button.is-active{background:var(--grad-primary);border-color:transparent;color:#fff}
+.portfolio-filters button.is-active span{color:rgba(255,255,255,.75)}
+
+.portfolio-gallery{padding:0 5.7vw clamp(70px,8vw,120px);width:min(100%,1560px);margin:0 auto}
+.portfolio-grid{columns:4;column-gap:14px}
+.portfolio-tile{position:relative;display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:#161616;border-radius:10px;overflow:hidden;cursor:zoom-in;break-inside:avoid;color:#fff;animation:tile-in .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*55ms)}
+.portfolio-tile img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .6s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.portfolio-tile img.is-loaded{opacity:1;transform:none}
+.portfolio-tile:hover img.is-loaded{transform:scale(1.06)}
+.portfolio-tile:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.65),transparent 45%);opacity:0;transition:opacity .35s}
+.portfolio-tile:hover:after,.portfolio-tile:focus-visible:after{opacity:1}
+.portfolio-tile-cat{position:absolute;z-index:1;left:14px;bottom:12px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.portfolio-tile-zoom{position:absolute;z-index:1;right:12px;bottom:10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#0a0a0a;font-size:15px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.portfolio-tile:hover .portfolio-tile-cat,.portfolio-tile:hover .portfolio-tile-zoom,.portfolio-tile:focus-visible .portfolio-tile-cat,.portfolio-tile:focus-visible .portfolio-tile-zoom{opacity:1;transform:none}
+@keyframes tile-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+.portfolio-cta{border-top:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,#0a0a0a,#0d1a24)}
+.portfolio-cta-inner{width:min(100%,1560px);margin:0 auto;padding:clamp(70px,8vw,120px) 5.7vw;display:flex;flex-direction:column;align-items:flex-start;gap:26px}
+.portfolio-cta h2{font:400 clamp(40px,5.4vw,78px)/1.06 var(--serif);letter-spacing:-.05em;margin:0}
+.portfolio-cta h2 em{font-weight:400;color:#8cc7ec}
+.portfolio-cta .package-cta{min-width:min(100%,340px)}
+
+@media(max-width:1100px){.portfolio-grid{columns:3}}
+@media(max-width:760px){
+  .portfolio-hero{padding:120px 20px 30px}
+  .portfolio-hero:before{left:20px;top:70px}
+  .portfolio-filters{gap:8px}
+  .portfolio-filters button{padding:10px 16px;font-size:12px}
+  .portfolio-gallery{padding:0 14px 70px}
+  .portfolio-grid{columns:2;column-gap:10px}
+  .portfolio-tile{margin-bottom:10px;border-radius:8px}
+  .portfolio-tile-cat,.portfolio-tile-zoom{display:none}
+  .stories-more{margin-top:46px;flex-direction:column;align-items:flex-start}
+  .more-link{width:100%;justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){
+  .portfolio-tile,.portfolio-hero h1,.portfolio-hero>p,.portfolio-filters{animation:none}
+  .portfolio-tile img{opacity:1;transform:none;transition:none}
+}
+
+/* Portfolio hero: copy on the left, layered photo collage on the right */
+@media(min-width:1000px){
+  .portfolio-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:5vw;align-items:center}
+}
+.portfolio-collage{display:none}
+@media(min-width:1000px){
+  .portfolio-collage{display:block;position:relative;height:clamp(460px,40vw,680px);animation:fade-up 1.1s cubic-bezier(.2,.7,.2,1) .2s both}
+}
+.collage-card{position:absolute;margin:0;border-radius:14px;overflow:hidden;background:#161616;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);animation:collage-float 9s ease-in-out infinite}
+.collage-card img{display:block;width:100%;height:100%;object-fit:cover}
+.collage-card figcaption{position:absolute;left:14px;bottom:12px;padding:6px 12px;border-radius:99px;background:rgba(10,10,10,.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.collage-card-1{left:2%;top:2%;width:46%;aspect-ratio:545/640;z-index:2}
+.collage-card-2{right:0;top:20%;width:58%;aspect-ratio:3/2;z-index:3;animation-duration:11s;animation-delay:-3s}
+.collage-card-3{right:12%;bottom:0;width:42%;aspect-ratio:3/2;z-index:4;animation-duration:10s;animation-delay:-6s}
+.collage-ring{position:absolute;left:30%;top:6%;width:62%;aspect-ratio:1;border:1px solid rgba(86,172,222,.25);border-radius:50%;z-index:1;animation:closing-orbit 40s linear infinite}
+.collage-ring:before{content:'';position:absolute;top:12%;left:8%;width:9px;height:9px;border-radius:50%;background:#56acde;box-shadow:0 0 22px #56acde}
+@keyframes collage-float{0%,100%{translate:0 0}50%{translate:0 -14px}}
+@media(prefers-reduced-motion:reduce){.collage-card,.collage-ring,.portfolio-collage{animation:none}}
+@media(min-width:1000px){
+  .portfolio-collage{height:auto;aspect-ratio:1/.95;width:100%;max-width:760px;justify-self:end}
+}
+.collage-card-1{left:0;top:0;width:50%}
+.collage-card-2{right:0;top:12%;width:62%}
+.collage-card-3{right:7%;bottom:0;width:50%}
+.collage-ring{left:24%;top:2%;width:72%}

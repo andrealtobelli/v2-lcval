@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource/dm-sans/400.css'
 import '@fontsource/dm-sans/500.css'
@@ -8,9 +8,13 @@ import '@fontsource/playfair-display/500.css'
 import '@fontsource/playfair-display/600.css'
 import './styles.css'
 import { siteData as data } from './data'
-import { scrollToSection, startSmoothScroll } from './scroll'
+import { refreshSmoothScroll, scrollToSection, scrollToTop, startSmoothScroll } from './scroll'
+import { portfolio, categoryLabel } from './portfolio'
 
 const waLink = `https://wa.me/${data.phoneDigits}?text=${encodeURIComponent(data.whatsappMessage)}`
+const PORTFOLIO_PATH = '/mais-trabalhos'
+const HOME_TITLE = document.title
+const getPage = () => (window.location.pathname.replace(/\/+$/, '') === PORTFOLIO_PATH ? 'portfolio' : 'home')
 const packageLink = `https://wa.me/${data.phoneDigits}?text=${encodeURIComponent(data.whatsappPackageMessage)}`
 
 function Arrow({ diagonal = false }) {
@@ -91,29 +95,93 @@ function Lightbox({ items, index, onClose, onChange }) {
   </div>
 }
 
+function GalleryImage({ src, width, height, alt }) {
+  const ref = useRef(null)
+  const [loaded, setLoaded] = useState(false)
+  useEffect(() => {
+    if (ref.current?.complete && ref.current.naturalWidth) setLoaded(true)
+  }, [])
+  return <img ref={ref} className={loaded ? 'is-loaded' : ''} src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" onLoad={() => setLoaded(true)} />
+}
+
+const collage = [
+  { id: '020', cat: 'casamento', w: 545, h: 640 },
+  { id: '016', cat: 'festa-de-15', w: 640, h: 427 },
+  { id: '015', cat: 'festa-infantil', w: 640, h: 427 },
+]
+
+function PortfolioPage() {
+  const [filter, setFilter] = useState('todos')
+  const [open, setOpen] = useState(null)
+  const closeLightbox = useCallback(() => setOpen(null), [])
+
+  const counts = useMemo(() => portfolio.items.reduce((acc, item) => ({ ...acc, [item.cat]: (acc[item.cat] || 0) + 1 }), { todos: portfolio.items.length }), [])
+  const items = useMemo(() => (filter === 'todos' ? portfolio.items : portfolio.items.filter((item) => item.cat === filter)), [filter])
+  const lightboxItems = useMemo(() => items.map((item) => ({
+    image: `/portfolio/${item.id}.webp`,
+    alt: `Foto de ${categoryLabel(item.cat)} — LCVAL Produções`,
+    title: 'LCVAL Produções',
+    category: categoryLabel(item.cat).toUpperCase(),
+  })), [items])
+
+  const chooseFilter = (id) => { setFilter(id); setOpen(null) }
+
+  return <main className="portfolio-page">
+    <section className="portfolio-hero">
+      <div className="portfolio-hero-copy">
+      <span className="eyebrow light"><span className="eyebrow-dot"/> MAIS TRABALHOS</span>
+      <h1>Veja outros<br/><em>momentos.</em></h1>
+      <p>Confira outros projetos e histórias que tivemos o privilégio de eternizar.</p>
+      <div className="portfolio-filters" role="group" aria-label="Filtrar por categoria">
+        {portfolio.categories.map((category) => <button key={category.id} type="button" className={filter === category.id ? 'is-active' : ''} aria-pressed={filter === category.id} onClick={() => chooseFilter(category.id)}>{category.label}<span>{counts[category.id] || 0}</span></button>)}
+      </div>
+      </div>
+      <div className="portfolio-collage" aria-hidden="true">
+        {collage.map((card, i) => <figure className={`collage-card collage-card-${i + 1}`} key={card.id}>
+          <img src={`/portfolio/${card.id}.webp`} alt="" width={card.w} height={card.h} decoding="async" />
+          <figcaption>{categoryLabel(card.cat)}</figcaption>
+        </figure>)}
+        <span className="collage-ring" />
+      </div>
+    </section>
+
+    <section className="portfolio-gallery" aria-live="polite">
+      <div className="portfolio-grid" key={filter}>
+        {items.map((item, i) => <button type="button" className="portfolio-tile" key={item.id} style={{ '--i': i % 12, aspectRatio: `${item.w} / ${item.h}` }} onClick={() => setOpen(i)} aria-label={`Ampliar foto ${i + 1} de ${items.length}`}>
+          <GalleryImage src={`/portfolio/${item.id}-t.webp`} width={item.w} height={item.h} alt={`Foto de ${categoryLabel(item.cat)} — LCVAL Produções`} />
+          <span className="portfolio-tile-cat">{categoryLabel(item.cat)}</span>
+          <span className="portfolio-tile-zoom" aria-hidden="true">⤢</span>
+        </button>)}
+      </div>
+    </section>
+
+    <section className="portfolio-cta">
+      <div className="portfolio-cta-inner">
+        <span className="eyebrow light">GOSTOU DO QUE VIU?</span>
+        <h2>Vamos registrar<br/><em>a sua história.</em></h2>
+        <a className="package-cta" href={waLink} target="_blank" rel="noreferrer"><span>Solicitar orçamento</span><span className="package-cta-arrow"><Arrow diagonal /></span></a>
+      </div>
+    </section>
+
+    {open !== null && <Lightbox items={lightboxItems} index={open} onClose={closeLightbox} onChange={setOpen} />}
+  </main>
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [lightbox, setLightbox] = useState(null)
   const [hidden, setHidden] = useState(false)
+  const [page, setPage] = useState(getPage)
   const progressRef = useRef(null)
+  const parallaxRef = useRef([])
+  const pendingSection = useRef(null)
   const closeLightbox = useCallback(() => setLightbox(null), [])
 
   useEffect(() => {
     history.scrollRestoration = 'manual'
     window.scrollTo(0, 0)
     const stopScroll = startSmoothScroll()
-    const reveal = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible')
-          reveal.unobserve(entry.target)
-        }
-      })
-    }, { threshold: 0.12 })
-    document.querySelectorAll('.reveal').forEach((el) => reveal.observe(el))
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const parallax = reduceMotion ? [] : [...document.querySelectorAll('[data-parallax]')]
     let lastY = window.scrollY
     let frame = 0
     const update = () => {
@@ -127,7 +195,7 @@ function App() {
       if (Math.abs(delta) > 6) lastY = y
       const max = document.documentElement.scrollHeight - vh
       if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`
-      parallax.forEach((el) => {
+      parallaxRef.current.forEach((el) => {
         const rect = el.parentElement.getBoundingClientRect()
         if (rect.bottom < -100 || rect.top > vh + 100) return
         const p = (rect.top + rect.height / 2 - vh / 2) / (vh / 2 + rect.height / 2)
@@ -139,7 +207,6 @@ function App() {
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
     return () => {
-      reveal.disconnect()
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
       cancelAnimationFrame(frame)
@@ -147,10 +214,51 @@ function App() {
     }
   }, [])
 
+  useEffect(() => {
+    const onPop = () => setPage(getPage())
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
+  useEffect(() => {
+    const reveal = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          reveal.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.12 })
+    document.querySelectorAll('.reveal').forEach((el) => reveal.observe(el))
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    parallaxRef.current = reduceMotion ? [] : [...document.querySelectorAll('[data-parallax]')]
+    document.title = page === 'portfolio' ? 'Mais trabalhos | LCVAL Produções — Fotografia e Filmagem de Casamentos' : HOME_TITLE
+    setLightbox(null)
+    const section = pendingSection.current
+    pendingSection.current = null
+    refreshSmoothScroll()
+    if (section) requestAnimationFrame(() => { refreshSmoothScroll(); scrollToSection(section) })
+    else scrollToTop()
+    window.dispatchEvent(new Event('resize'))
+    return () => reveal.disconnect()
+  }, [page])
+
   const closeMenu = () => setMenuOpen(false)
+  const goTo = (event, to) => {
+    event.preventDefault()
+    closeMenu()
+    window.history.pushState(null, '', to)
+    setPage(getPage())
+  }
   const navigateToSection = (event, id) => {
     event.preventDefault()
     closeMenu()
+    if (page !== 'home') {
+      pendingSection.current = id
+      window.history.pushState(null, '', `/#${id}`)
+      setPage('home')
+      return
+    }
     window.history.replaceState(null, '', `#${id}`)
     scrollToSection(id)
   }
@@ -168,7 +276,7 @@ function App() {
       </nav>
     </header>
 
-    <main>
+    {page === 'portfolio' ? <PortfolioPage /> : <main>
       <section className="hero" id="inicio">
         <div className="hero-photo" data-parallax role="img" aria-label="Casal celebrando o casamento ao ar livre" />
         <div className="hero-wash" />
@@ -177,10 +285,10 @@ function App() {
           <h1><span className="line"><span>O amor acontece.</span></span><span className="line" style={{'--l': 1}}><span><em>A gente guarda.</em></span></span></h1>
           <div className="hero-bottom">
             <p>Imagens para sentir de novo.<br/>Memórias para levar a vida toda.</p>
-            <a className="circle-link" href="#historias" onClick={(event) => navigateToSection(event, 'historias')} aria-label="Conheça as histórias"><span>Conheça<br/>as histórias</span><Arrow /></a>
+            
           </div>
         </div>
-        <div className="hero-index"><span>01</span><i/>04</div>
+        <div className="hero-cta"><a className="circle-link" href="#historias" onClick={(event) => navigateToSection(event, 'historias')} aria-label="Conheça as histórias"><span>Conheça<br/>as histórias</span><Arrow /></a></div>
         <div className="hero-caption">UMA HISTÓRIA, UM JEITO DE AMAR</div>
       </section>
 
@@ -216,6 +324,10 @@ function App() {
             <button type="button" className="story-image" onClick={() => setLightbox(i)} aria-label={`Ampliar foto: ${story.title}`}><img src={story.image} alt={story.alt} loading="lazy" data-parallax /><span className="story-number">0{i + 1}</span><span className="story-open" aria-hidden="true">⤢</span></button>
             <div className="story-meta"><span>{story.category}</span><h3>{story.title}</h3></div>
           </article>)}
+        </div>
+        <div className="stories-more reveal">
+          <p>{portfolio.items.length} fotos de casamentos, festas infantis e festas de 15 anos.</p>
+          <a className="more-link" href={PORTFOLIO_PATH} onClick={(event) => goTo(event, PORTFOLIO_PATH)}><span>Ver mais trabalhos</span><span className="more-link-arrow"><Arrow /></span></a>
         </div>
       </section>
 
@@ -288,7 +400,7 @@ function App() {
         </div>
         <div className="closing-marquee" aria-hidden="true"><div className="closing-marquee-track"><div className="closing-marquee-group"><span>VOCÊS VIVEM</span><i>✳</i><span>A GENTE GUARDA</span><i>✳</i><span>CADA DETALHE IMPORTA</span><i>✳</i><span>EMOÇÕES DE VERDADE</span><i>✳</i><span>HISTÓRIAS PARA REVIVER</span><i>✳</i><span>O DIA DE VOCÊS</span></div><div className="closing-marquee-group"><span>VOCÊS VIVEM</span><i>✳</i><span>A GENTE GUARDA</span><i>✳</i><span>CADA DETALHE IMPORTA</span><i>✳</i><span>EMOÇÕES DE VERDADE</span><i>✳</i><span>HISTÓRIAS PARA REVIVER</span><i>✳</i><span>O DIA DE VOCÊS</span></div></div></div>
       </section>
-    </main>
+    </main>}
 
     <footer className="footer">
       <div className="footer-top"><a className="wordmark footer-logo logo-link" href="#inicio" onClick={(event) => navigateToSection(event, 'inicio')}><img className="logo" src="/img/logo-lcval.webp" alt="LCVAL Produções" width="827" height="605" loading="lazy" /></a><p>Fotografia & filmes<br/>de casamento · São Paulo</p><div className="footer-contact"><span>FALE COM A GENTE</span><a href={waLink} target="_blank" rel="noreferrer">{data.phoneDisplay} <Arrow diagonal /></a><a className="footer-instagram" href={data.instagramUrl} target="_blank" rel="noreferrer">Instagram @lcvalprod <Arrow diagonal /></a><a className="footer-instagram" href={data.facebookUrl} target="_blank" rel="noreferrer">Facebook LCVAL <Arrow diagonal /></a></div></div>
